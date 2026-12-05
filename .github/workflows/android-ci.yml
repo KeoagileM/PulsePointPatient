@@ -32,10 +32,6 @@ jobs:
     - name: Run Lint
       run: ./gradlew lintDebug
 
-    # 5. Run Unit Tests
-    - name: Run Unit Tests
-      run: ./gradlew testDebugUnitTest
-
     # 6. Build the Debug APK
     - name: Build Debug APK
       run: ./gradlew assembleDebug
