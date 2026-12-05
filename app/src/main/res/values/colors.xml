@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pulse_navy">#0A193E</color>
+    <color name="pulse_teal">#0DA5A5</color>
+    <color name="pulse_light_teal">#E6F7F7</color>
+    <color name="pulse_background">#F4F7FB</color>
+    <color name="pulse_text_main">#1E293B</color>
+    <color name="pulse_text_muted">#64748B</color>
+    <color name="pulse_border">#E2E8F0</color>
+    <color name="pulse_accent_blue">#00B4D8</color>
+    <color name="pulse_chip_bg">#E0F2F1</color>
+    <color name="pulse_red_badge">#EF4444</color>
+    <color name="pulse_green_dot">#10B981</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>

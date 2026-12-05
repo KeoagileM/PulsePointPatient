@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+  <!-- Outer Heart -->
+  <path
+      android:pathData="M48,84 C48,84 12,60 12,34 C12,20 23,10 36,10 C43.5,10 50,14 54,20 C58,14 64.5,10 72,10 C85,10 96,20 96,34 C96,60 60,84 48,84 Z"
+      android:strokeColor="#0DA5A5"
+      android:strokeWidth="5"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round"
+      android:fillColor="#00000000" />
+  <!-- EKG Line -->
+  <path
+      android:pathData="M18,48 L32,48 L38,32 L44,64 L52,24 L58,54 L64,44 L70,48 L88,48"
+      android:strokeColor="#0DA5A5"
+      android:strokeWidth="4"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round"
+      android:fillColor="#00000000" />
+</vector>

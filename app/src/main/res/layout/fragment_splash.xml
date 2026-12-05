@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/splashContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/pulse_navy">
+
+    <!-- Centered Logo & Title -->
+    <LinearLayout
+        android:id="@+id/llLogoGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@+id/ivHeartbeatGraphic"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed">
+
+        <ImageView
+            android:id="@+id/ivSplashLogo"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@drawable/ic_pulse_logo"
+            app:tint="@color/pulse_teal" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="PulsePoint"
+            android:textColor="@color/white"
+            android:textSize="38sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Your Health. Our Focus."
+            android:textColor="#CCFFFFFF"
+            android:textSize="14sp"
+            android:letterSpacing="0.08" />
+    </LinearLayout>
+
+    <!-- Glowing Heartbeat Wave Line Graphic -->
+    <ImageView
+        android:id="@+id/ivHeartbeatGraphic"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:layout_marginTop="32dp"
+        android:src="@drawable/ic_pulse_logo"
+        android:scaleType="fitCenter"
+        android:alpha="0.4"
+        app:tint="@color/pulse_accent_blue"
+        app:layout_constraintBottom_toTopOf="@+id/tvFooter"
+        app:layout_constraintTop_toBottomOf="@+id/llLogoGroup" />
+
+    <!-- Bottom Wave Accent Overlay -->
+    <View
+        android:id="@+id/waveAccent"
+        android:layout_width="match_parent"
+        android:layout_height="140dp"
+        android:background="@drawable/bg_pill_teal"
+        android:alpha="0.25"
+        android:rotation="-12"
+        android:translationY="60dp"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- Footer Tagline -->
+    <TextView
+        android:id="@+id/tvFooter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:text="Better Care. A Healthier You."
+        android:textColor="#E6FFFFFF"
+        android:textSize="13sp"
+        android:textStyle="italic"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

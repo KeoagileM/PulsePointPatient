@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <!-- 1. Splash Screen -->
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.example.pulsepointpatient.SplashFragment"
+        android:label="SplashFragment">
+        <action
+            android:id="@+id/action_splashFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- 2. Login Screen -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.pulsepointpatient.LoginFragment"
+        android:label="LoginFragment">
+        <action
+            android:id="@+id/action_loginFragment_to_dashboardFragment"
+            app:destination="@id/dashboardFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- 3. Dashboard Screen -->
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.example.pulsepointpatient.DashboardFragment"
+        android:label="DashboardFragment">
+        <action
+            android:id="@+id/action_dashboardFragment_to_appointmentsFragment"
+            app:destination="@id/appointmentsFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_bookAppointmentFragment"
+            app:destination="@id/bookAppointmentFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_recordsFragment"
+            app:destination="@id/recordsFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_notificationsFragment"
+            app:destination="@id/notificationsFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_profileFragment"
+            app:destination="@id/profileFragment" />
+    </fragment>
+
+    <!-- 4. Appointments Screen -->
+    <fragment
+        android:id="@+id/appointmentsFragment"
+        android:name="com.example.pulsepointpatient.AppointmentsFragment"
+        android:label="AppointmentsFragment">
+        <action
+            android:id="@+id/action_appointmentsFragment_to_dashboardFragment"
+            app:destination="@id/dashboardFragment" />
+        <action
+            android:id="@+id/action_appointmentsFragment_to_bookAppointmentFragment"
+            app:destination="@id/bookAppointmentFragment" />
+        <action
+            android:id="@+id/action_appointmentsFragment_to_recordsFragment"
+            app:destination="@id/recordsFragment" />
+        <action
+            android:id="@+id/action_appointmentsFragment_to_profileFragment"
+            app:destination="@id/profileFragment" />
+    </fragment>
+
+    <!-- 5. Book Appointment Screen -->
+    <fragment
+        android:id="@+id/bookAppointmentFragment"
+        android:name="com.example.pulsepointpatient.BookAppointmentFragment"
+        android:label="BookAppointmentFragment" />
+
+    <!-- 6. Medical Records Screen -->
+    <fragment
+        android:id="@+id/recordsFragment"
+        android:name="com.example.pulsepointpatient.RecordsFragment"
+        android:label="RecordsFragment">
+        <action
+            android:id="@+id/action_recordsFragment_to_dashboardFragment"
+            app:destination="@id/dashboardFragment" />
+        <action
+            android:id="@+id/action_recordsFragment_to_appointmentsFragment"
+            app:destination="@id/appointmentsFragment" />
+        <action
+            android:id="@+id/action_recordsFragment_to_profileFragment"
+            app:destination="@id/profileFragment" />
+    </fragment>
+
+    <!-- 7. Notifications Screen -->
+    <fragment
+        android:id="@+id/notificationsFragment"
+        android:name="com.example.pulsepointpatient.NotificationsFragment"
+        android:label="NotificationsFragment">
+        <action
+            android:id="@+id/action_notificationsFragment_to_dashboardFragment"
+            app:destination="@id/dashboardFragment" />
+        <action
+            android:id="@+id/action_notificationsFragment_to_appointmentsFragment"
+            app:destination="@id/appointmentsFragment" />
+        <action
+            android:id="@+id/action_notificationsFragment_to_recordsFragment"
+            app:destination="@id/recordsFragment" />
+        <action
+            android:id="@+id/action_notificationsFragment_to_profileFragment"
+            app:destination="@id/profileFragment" />
+    </fragment>
+
+    <!-- 8. Profile Screen -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.pulsepointpatient.ProfileFragment"
+        android:label="ProfileFragment">
+        <action
+            android:id="@+id/action_profileFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/dashboardFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_profileFragment_to_dashboardFragment"
+            app:destination="@id/dashboardFragment" />
+        <action
+            android:id="@+id/action_profileFragment_to_appointmentsFragment"
+            app:destination="@id/appointmentsFragment" />
+        <action
+            android:id="@+id/action_profileFragment_to_recordsFragment"
+            app:destination="@id/recordsFragment" />
+    </fragment>
+
+</navigation>
