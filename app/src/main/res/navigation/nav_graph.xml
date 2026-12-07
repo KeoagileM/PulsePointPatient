@@ -26,6 +26,9 @@
             app:destination="@id/dashboardFragment"
             app:popUpTo="@id/loginFragment"
             app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
     </fragment>
 
     <!-- 3. Dashboard Screen -->
@@ -129,6 +132,18 @@
         <action
             android:id="@+id/action_profileFragment_to_recordsFragment"
             app:destination="@id/recordsFragment" />
+    </fragment>
+
+    <!-- 9. Register Screen -->
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.example.pulsepointpatient.RegisterFragment"
+        android:label="RegisterFragment">
+        <action
+            android:id="@+id/action_registerFragment_to_dashboardFragment"
+            app:destination="@id/dashboardFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
     </fragment>
 
 </navigation>

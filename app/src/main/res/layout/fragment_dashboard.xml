@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/pulse_background">
 
-    <!-- Scrollable Main Content -->
+    <!-- Main Scrollable Body -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -19,181 +19,246 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Navy Header Section -->
+            <!-- 1. Dark Navy Top Header -->
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="150dp"
                 android:background="@drawable/bg_navy_header"
                 android:paddingHorizontal="24dp"
-                android:paddingTop="36dp"
-                android:paddingBottom="28dp">
+                android:paddingTop="36dp">
 
-                <TextView
-                    android:id="@+id/tvGreetingTitle"
+                <!-- Avatar Circle: TM -->
+                <FrameLayout
+                    android:id="@+id/flAvatar"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_alignParentStart="true"
+                    android:background="@drawable/bg_pill_teal"
+                    android:backgroundTint="@color/pulse_teal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="TM"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+
+                <!-- Greeting & Name -->
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Good day,"
-                    android:textColor="#B3FFFFFF"
-                    android:textSize="14sp" />
+                    android:layout_toEndOf="@+id/flAvatar"
+                    android:layout_marginStart="14dp"
+                    android:layout_centerVertical="true"
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvUserName"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/tvGreetingTitle"
-                    android:text="Thabo Mokoena 👋"
-                    android:textColor="@color/white"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Good morning"
+                        android:textColor="#B3FFFFFF"
+                        android:textSize="13sp" />
 
-                <TextView
-                    android:id="@+id/tvHeaderSub"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/tvUserName"
-                    android:layout_marginTop="4dp"
-                    android:text="Your health journey, in your hands."
-                    android:textColor="#CCCCCC"
-                    android:textSize="13sp" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Thabo Mokoena"
+                        android:textColor="@color/white"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
 
-                <!-- Bell Notification Icon with Badge -->
+                <!-- Notification Bell Container -->
                 <FrameLayout
                     android:id="@+id/flNotificationIcon"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
                     android:layout_alignParentEnd="true"
-                    android:layout_alignTop="@+id/tvGreetingTitle"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/bg_pill_teal"
+                    android:backgroundTint="#1D2D59"
                     android:clickable="true"
                     android:focusable="true">
 
                     <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
                         android:layout_gravity="center"
                         android:src="@drawable/ic_bell"
                         app:tint="@color/white" />
 
-                    <!-- Red Badge -->
+                    <!-- Red Notification Dot -->
                     <View
-                        android:layout_width="10dp"
-                        android:layout_height="10dp"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
                         android:layout_gravity="top|end"
-                        android:layout_margin="4dp"
+                        android:layout_margin="8dp"
                         android:background="@drawable/bg_step_active"
-                        app:tint="@color/pulse_red_badge" />
+                        android:backgroundTint="@color/pulse_red_badge" />
                 </FrameLayout>
             </RelativeLayout>
 
-            <!-- Dashboard Body -->
+            <!-- Body Area overlapping header -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="-40dp"
                 android:orientation="vertical"
                 android:paddingHorizontal="20dp"
-                android:paddingTop="20dp"
                 android:paddingBottom="24dp">
 
-                <!-- Next Appointment Card -->
+                <!-- 2. Next Appointment Card -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/cardNextAppointment"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/pulse_navy"
+                    app:cardBackgroundColor="@color/white"
                     app:cardCornerRadius="20dp"
-                    app:cardElevation="6dp">
+                    app:cardElevation="4dp">
 
-                    <RelativeLayout
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:orientation="vertical"
                         android:padding="20dp">
 
-                        <!-- Header Badge: Next Appointment -->
-                        <LinearLayout
-                            android:id="@+id/llNextApptHeader"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
-                                android:src="@drawable/ic_calendar"
-                                app:tint="@color/pulse_teal" />
+                        <!-- Header Row: NEXT APPOINTMENT & Badge -->
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
-                                android:text="Next Appointment"
+                                android:layout_alignParentStart="true"
+                                android:layout_centerVertical="true"
+                                android:letterSpacing="0.05"
+                                android:text="NEXT APPOINTMENT"
                                 android:textColor="@color/pulse_teal"
-                                android:textSize="13sp"
+                                android:textSize="12sp"
                                 android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentEnd="true"
+                                android:background="@drawable/bg_pill_light_teal"
+                                android:paddingHorizontal="12dp"
+                                android:paddingVertical="4dp"
+                                android:text="In 2 days"
+                                android:textColor="@color/pulse_teal"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </RelativeLayout>
+
+                        <!-- Doctor Info Row -->
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp">
+
+                            <FrameLayout
+                                android:id="@+id/flDocAvatar"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
+                                android:layout_alignParentStart="true"
+                                android:background="@drawable/bg_pill_light_teal">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:text="MP"
+                                    android:textColor="@color/pulse_teal"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_toEndOf="@+id/flDocAvatar"
+                                android:layout_marginStart="14dp"
+                                android:layout_centerVertical="true"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Dr. Michael Patel"
+                                    android:textColor="@color/pulse_navy"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="Mon, 1 Dec 2025 · 09:30 AM"
+                                    android:textColor="@color/pulse_text_muted"
+                                    android:textSize="13sp" />
+                            </LinearLayout>
+                        </RelativeLayout>
+
+                        <!-- Action Buttons Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:orientation="horizontal">
+
+                            <Button
+                                android:id="@+id/btnViewDetails"
+                                android:layout_width="0dp"
+                                android:layout_height="44dp"
+                                android:layout_weight="1"
+                                android:layout_marginEnd="6dp"
+                                android:backgroundTint="@color/pulse_navy"
+                                android:text="View details"
+                                android:textAllCaps="false"
+                                android:textColor="@color/white"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                app:cornerRadius="12dp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnReschedule"
+                                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                android:layout_width="0dp"
+                                android:layout_height="44dp"
+                                android:layout_weight="1"
+                                android:layout_marginStart="6dp"
+                                android:text="Reschedule"
+                                android:textAllCaps="false"
+                                android:textColor="@color/pulse_navy"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                app:cornerRadius="12dp"
+                                app:strokeColor="@color/pulse_border"
+                                app:strokeWidth="1dp" />
                         </LinearLayout>
 
-                        <TextView
-                            android:id="@+id/tvApptDate"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_below="@+id/llNextApptHeader"
-                            android:layout_marginTop="12dp"
-                            android:text="Mon, 1 Dec 2025 • 09:30 AM"
-                            android:textColor="@color/white"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvApptDoctor"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_below="@+id/tvApptDate"
-                            android:layout_marginTop="4dp"
-                            android:text="Dr. Michael Patel"
-                            android:textColor="#CCCCCC"
-                            android:textSize="14sp" />
-
-                        <!-- View Details Button -->
-                        <TextView
-                            android:id="@+id/btnViewDetails"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_below="@+id/tvApptDoctor"
-                            android:layout_marginTop="16dp"
-                            android:background="@drawable/bg_pill_teal"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="8dp"
-                            android:text="View Details →"
-                            android:textColor="@color/white"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-
-                        <!-- Doctor Photo/Avatar -->
-                        <ImageView
-                            android:id="@+id/ivDoctorAvatar"
-                            android:layout_width="72dp"
-                            android:layout_height="72dp"
-                            android:layout_alignParentEnd="true"
-                            android:layout_centerVertical="true"
-                            android:src="@drawable/ic_doctor_placeholder"
-                            app:tint="@color/pulse_teal" />
-                    </RelativeLayout>
+                    </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- 2x2 Quick Actions Grid -->
-                <GridLayout
+                <!-- 3. Action Grid (4 Icons Row) -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:columnCount="2"
-                    android:rowCount="2">
+                    android:orientation="horizontal">
 
-                    <!-- Book Appointment -->
+                    <!-- Book -->
                     <androidx.cardview.widget.CardView
                         android:id="@+id/cardBookAction"
                         android:layout_width="0dp"
-                        android:layout_height="100dp"
-                        android:layout_columnWeight="1"
-                        android:layout_margin="6dp"
+                        android:layout_height="80dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
                         app:cardBackgroundColor="@color/white"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="2dp">
@@ -205,30 +270,29 @@
                             android:orientation="vertical">
 
                             <ImageView
-                                android:layout_width="28dp"
-                                android:layout_height="28dp"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
                                 android:src="@drawable/ic_calendar"
                                 app:tint="@color/pulse_teal" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
-                                android:text="Book\nAppointment"
-                                android:gravity="center"
+                                android:layout_marginTop="6dp"
+                                android:text="Book"
                                 android:textColor="@color/pulse_navy"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
 
-                    <!-- My Records -->
+                    <!-- Records -->
                     <androidx.cardview.widget.CardView
                         android:id="@+id/cardRecordsAction"
                         android:layout_width="0dp"
-                        android:layout_height="100dp"
-                        android:layout_columnWeight="1"
-                        android:layout_margin="6dp"
+                        android:layout_height="80dp"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="3dp"
                         app:cardBackgroundColor="@color/white"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="2dp">
@@ -240,82 +304,29 @@
                             android:orientation="vertical">
 
                             <ImageView
-                                android:layout_width="28dp"
-                                android:layout_height="28dp"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
                                 android:src="@drawable/ic_records"
                                 app:tint="@color/pulse_teal" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
-                                android:text="My Records"
+                                android:layout_marginTop="6dp"
+                                android:text="Records"
                                 android:textColor="@color/pulse_navy"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
 
-                    <!-- Notifications -->
+                    <!-- Meds -->
                     <androidx.cardview.widget.CardView
-                        android:id="@+id/cardNotifAction"
+                        android:id="@+id/cardMedsAction"
                         android:layout_width="0dp"
-                        android:layout_height="100dp"
-                        android:layout_columnWeight="1"
-                        android:layout_margin="6dp"
-                        app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="16dp"
-                        app:cardElevation="2dp">
-
-                        <FrameLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent">
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:gravity="center"
-                                android:orientation="vertical">
-
-                                <ImageView
-                                    android:layout_width="28dp"
-                                    android:layout_height="28dp"
-                                    android:src="@drawable/ic_bell"
-                                    app:tint="@color/pulse_teal" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="8dp"
-                                    android:text="Notifications"
-                                    android:textColor="@color/pulse_navy"
-                                    android:textSize="12sp"
-                                    android:textStyle="bold" />
-                            </LinearLayout>
-
-                            <!-- Badge 2 -->
-                            <TextView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
-                                android:layout_gravity="top|end"
-                                android:layout_margin="12dp"
-                                android:background="@drawable/bg_step_active"
-                                android:backgroundTint="@color/pulse_red_badge"
-                                android:gravity="center"
-                                android:text="2"
-                                android:textColor="@color/white"
-                                android:textSize="10sp"
-                                android:textStyle="bold" />
-                        </FrameLayout>
-                    </androidx.cardview.widget.CardView>
-
-                    <!-- Health Tips -->
-                    <androidx.cardview.widget.CardView
-                        android:id="@+id/cardTipsAction"
-                        android:layout_width="0dp"
-                        android:layout_height="100dp"
-                        android:layout_columnWeight="1"
-                        android:layout_margin="6dp"
+                        android:layout_height="80dp"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="3dp"
                         app:cardBackgroundColor="@color/white"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="2dp">
@@ -327,37 +338,296 @@
                             android:orientation="vertical">
 
                             <ImageView
-                                android:layout_width="28dp"
-                                android:layout_height="28dp"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:src="@drawable/ic_meds"
+                                app:tint="@color/pulse_teal" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:text="Meds"
+                                android:textColor="@color/pulse_navy"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Tips -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardTipsAction"
+                        android:layout_width="0dp"
+                        android:layout_height="80dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        app:cardBackgroundColor="@color/white"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="2dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
                                 android:src="@drawable/ic_heart"
                                 app:tint="@color/pulse_teal" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
-                                android:text="Health Tips"
+                                android:layout_marginTop="6dp"
+                                android:text="Tips"
                                 android:textColor="@color/pulse_navy"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
-                </GridLayout>
 
-                <!-- Quick Access Banner -->
-                <TextView
-                    android:layout_width="wrap_content"
+                </LinearLayout>
+
+                <!-- 4. Health Snapshot Header -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="Quick Access"
-                    android:textColor="@color/pulse_navy"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:layout_marginTop="24dp">
 
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:text="Health snapshot"
+                        android:textColor="@color/pulse_navy"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvSeeAllHealth"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:text="See all"
+                        android:textColor="@color/pulse_teal"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </RelativeLayout>
+
+                <!-- Health Snapshot Cards: Steps & Heart Rate -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <!-- Steps Card with ring indicator -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="0dp"
+                        android:layout_height="90dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        app:cardBackgroundColor="@color/white"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="2dp">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:padding="12dp">
+
+                            <!-- Ring progress placeholder -->
+                            <FrameLayout
+                                android:id="@+id/flRing"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
+                                android:layout_centerVertical="true"
+                                android:background="@drawable/bg_step_active"
+                                android:backgroundTint="@color/pulse_light_teal"
+                                android:padding="4dp">
+
+                                <View
+                                    android:layout_width="32dp"
+                                    android:layout_height="32dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/bg_step_active"
+                                    android:backgroundTint="@color/white" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_toEndOf="@+id/flRing"
+                                android:layout_marginStart="10dp"
+                                android:layout_centerVertical="true"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Steps"
+                                    android:textColor="@color/pulse_text_muted"
+                                    android:textSize="11sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="6,240"
+                                    android:textColor="@color/pulse_navy"
+                                    android:textSize="18sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="of 10,000"
+                                    android:textColor="@color/pulse_text_muted"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </RelativeLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Heart Rate Card with line graph -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="0dp"
+                        android:layout_height="90dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        app:cardBackgroundColor="@color/white"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="2dp">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:padding="12dp">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Heart rate"
+                                    android:textColor="@color/pulse_text_muted"
+                                    android:textSize="11sp" />
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:gravity="bottom"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="72"
+                                        android:textColor="@color/pulse_navy"
+                                        android:textSize="18sp"
+                                        android:textStyle="bold" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="4dp"
+                                        android:text="bpm"
+                                        android:textColor="@color/pulse_text_muted"
+                                        android:textSize="11sp" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <!-- Mini Line Chart graphic -->
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="24dp"
+                                android:layout_alignParentBottom="true"
+                                android:src="@drawable/ic_pulse_logo"
+                                android:scaleType="fitXY"
+                                app:tint="@color/pulse_teal" />
+                        </RelativeLayout>
+                    </androidx.cardview.widget.CardView>
+
+                </LinearLayout>
+
+                <!-- 5. Medication Dosage Card -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="12dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="14dp">
+
+                        <ImageView
+                            android:id="@+id/ivMedsIcon"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_centerVertical="true"
+                            android:background="@drawable/bg_icon_square"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_meds"
+                            app:tint="@color/pulse_teal" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_toEndOf="@+id/ivMedsIcon"
+                            android:layout_toStartOf="@+id/btnMarkTaken"
+                            android:layout_marginStart="12dp"
+                            android:layout_centerVertical="true"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Metformin 500mg"
+                                android:textColor="@color/pulse_navy"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Next dose · 1:00 PM"
+                                android:textColor="@color/pulse_text_muted"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <Button
+                            android:id="@+id/btnMarkTaken"
+                            android:layout_width="wrap_content"
+                            android:layout_height="36dp"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:backgroundTint="@color/pulse_navy"
+                            android:paddingHorizontal="14dp"
+                            android:paddingVertical="0dp"
+                            android:text="Mark taken"
+                            android:textAllCaps="false"
+                            android:textColor="@color/white"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="10dp" />
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- 6. Teal Banner: Your health matters -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
                     app:cardBackgroundColor="@color/pulse_teal"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="2dp">
@@ -367,25 +637,38 @@
                         android:layout_height="wrap_content"
                         android:padding="16dp">
 
-                        <TextView
-                            android:id="@+id/tvQuickText"
+                        <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_toStartOf="@+id/ivQuickArrow"
                             android:layout_alignParentStart="true"
-                            android:text="Your health matters.\nStay proactive!"
-                            android:textColor="@color/white"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:layout_toStartOf="@+id/ivBannerArrow"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Your health matters"
+                                android:textColor="@color/white"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Stay proactive: book your annual check-up."
+                                android:textColor="#E6FFFFFF"
+                                android:textSize="12sp" />
+                        </LinearLayout>
 
                         <ImageView
-                            android:id="@+id/ivQuickArrow"
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
+                            android:id="@+id/ivBannerArrow"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
                             android:layout_alignParentEnd="true"
                             android:layout_centerVertical="true"
                             android:src="@drawable/ic_arrow_forward"
-                            app:tint="@color/pulse_navy" />
+                            app:tint="@color/white" />
                     </RelativeLayout>
                 </androidx.cardview.widget.CardView>
 

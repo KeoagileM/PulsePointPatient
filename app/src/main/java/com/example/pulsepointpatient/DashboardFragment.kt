@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
@@ -33,14 +32,17 @@ class DashboardFragment : Fragment() {
         view.findViewById<View>(R.id.cardRecordsAction)?.setOnClickListener {
             findNavController().navigate(R.id.action_dashboardFragment_to_recordsFragment)
         }
-        view.findViewById<View>(R.id.cardNotifAction)?.setOnClickListener {
-            findNavController().navigate(R.id.action_dashboardFragment_to_notificationsFragment)
+        view.findViewById<View>(R.id.cardMedsAction)?.setOnClickListener {
+            findNavController().navigate(R.id.action_dashboardFragment_to_recordsFragment)
         }
         view.findViewById<View>(R.id.cardTipsAction)?.setOnClickListener {
             findNavController().navigate(R.id.action_dashboardFragment_to_notificationsFragment)
         }
         view.findViewById<View>(R.id.btnViewDetails)?.setOnClickListener {
             findNavController().navigate(R.id.action_dashboardFragment_to_appointmentsFragment)
+        }
+        view.findViewById<View>(R.id.btnReschedule)?.setOnClickListener {
+            findNavController().navigate(R.id.action_dashboardFragment_to_bookAppointmentFragment)
         }
 
         setupBottomNav(view)
@@ -52,9 +54,19 @@ class DashboardFragment : Fragment() {
         val navRecords = view.findViewById<View>(R.id.navRecords)
         val navProfile = view.findViewById<View>(R.id.navProfile)
 
-        // Highlight Home tab
-        view.findViewById<ImageView>(R.id.navIconHome)?.setColorFilter(requireContext().getColor(R.color.pulse_teal))
+        // Active Tab: Home
+        navHome?.setBackgroundResource(R.drawable.bg_pill_light_teal)
         view.findViewById<TextView>(R.id.navTextHome)?.setTextColor(requireContext().getColor(R.color.pulse_teal))
+
+        // Inactive Tabs
+        navAppointments?.background = null
+        view.findViewById<TextView>(R.id.navTextAppointments)?.setTextColor(requireContext().getColor(R.color.pulse_text_muted))
+
+        navRecords?.background = null
+        view.findViewById<TextView>(R.id.navTextRecords)?.setTextColor(requireContext().getColor(R.color.pulse_text_muted))
+
+        navProfile?.background = null
+        view.findViewById<TextView>(R.id.navTextProfile)?.setTextColor(requireContext().getColor(R.color.pulse_text_muted))
 
         navHome?.setOnClickListener {
             // Already here

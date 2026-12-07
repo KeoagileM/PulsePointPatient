@@ -6,100 +6,272 @@
     android:layout_height="match_parent"
     android:background="@color/pulse_background">
 
-    <!-- Top Header Bar -->
+    <!-- Dark Navy Header Bar -->
     <RelativeLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:paddingHorizontal="16dp"
-        android:background="@color/white"
-        android:elevation="2dp"
+        android:layout_height="110dp"
+        android:background="@drawable/bg_navy_header"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="36dp"
         app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
+        <FrameLayout
             android:id="@+id/btnBack"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentStart="true"
             android:layout_centerVertical="true"
-            android:src="@drawable/ic_arrow_back"
-            app:tint="@color/pulse_text_main" />
+            android:background="@drawable/bg_header_button"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_arrow_back"
+                app:tint="@color/white" />
+        </FrameLayout>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
+            android:layout_toEndOf="@+id/btnBack"
+            android:layout_marginStart="14dp"
+            android:layout_centerVertical="true"
             android:text="My Appointments"
-            android:textColor="@color/pulse_navy"
+            android:textColor="@color/white"
             android:textSize="18sp"
             android:textStyle="bold" />
 
-        <ImageView
+        <FrameLayout
             android:id="@+id/btnCalendarAction"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
-            android:src="@drawable/ic_calendar"
-            app:tint="@color/pulse_navy" />
+            android:background="@drawable/bg_header_button"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_calendar"
+                app:tint="@color/white" />
+        </FrameLayout>
     </RelativeLayout>
 
-    <!-- Tabs: Upcoming | Past -->
-    <LinearLayout
-        android:id="@+id/llTabs"
+    <!-- Horizontal Day Bar Strip (overlapping navy header) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardDayStrip"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:background="@color/white"
-        android:orientation="horizontal"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="-20dp"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="3dp"
         app:layout_constraintTop_toBottomOf="@+id/topBar">
 
         <LinearLayout
-            android:id="@+id/tabUpcoming"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingVertical="12dp"
+            android:paddingHorizontal="8dp">
 
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- M 1 (Selected) -->
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Upcoming"
-                android:textColor="@color/pulse_teal"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_teal"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="8dp">
 
-            <View
-                android:layout_width="60dp"
-                android:layout_height="3dp"
-                android:layout_marginTop="4dp"
-                android:background="@color/pulse_teal" />
-        </LinearLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="M"
+                    android:textColor="@color/white"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
 
-        <LinearLayout
-            android:id="@+id/tabPast"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- T 2 -->
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Past"
-                android:textColor="@color/pulse_text_muted"
-                android:textSize="14sp" />
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="T"
+                    android:textColor="@color/pulse_text_muted"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="2"
+                    android:textColor="@color/pulse_navy"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- W 3 -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="W"
+                    android:textColor="@color/pulse_text_muted"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="3"
+                    android:textColor="@color/pulse_navy"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- T 4 -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="T"
+                    android:textColor="@color/pulse_text_muted"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="4"
+                    android:textColor="@color/pulse_navy"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- F 5 -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="F"
+                    android:textColor="@color/pulse_teal"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="5"
+                    android:textColor="@color/pulse_navy"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- S 6 -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="S"
+                    android:textColor="@color/pulse_text_muted"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="6"
+                    android:textColor="@color/pulse_navy"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- S 7 -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="S"
+                    android:textColor="@color/pulse_text_muted"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="7"
+                    android:textColor="@color/pulse_navy"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
         </LinearLayout>
-    </LinearLayout>
+    </androidx.cardview.widget.CardView>
 
     <!-- Appointments Scroll List -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:padding="16dp"
+        android:padding="20dp"
         android:clipToPadding="false"
         app:layout_constraintBottom_toTopOf="@+id/btnBookNew"
-        app:layout_constraintTop_toBottomOf="@+id/llTabs">
+        app:layout_constraintTop_toBottomOf="@+id/cardDayStrip">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -120,12 +292,11 @@
                     android:layout_height="wrap_content"
                     android:padding="16dp">
 
-                    <!-- Left Date Box -->
                     <LinearLayout
                         android:id="@+id/llDateBox1"
-                        android:layout_width="64dp"
-                        android:layout_height="64dp"
-                        android:background="@color/pulse_light_teal"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:background="@drawable/bg_icon_square"
                         android:gravity="center"
                         android:orientation="vertical"
                         android:padding="4dp">
@@ -143,7 +314,7 @@
                             android:layout_height="wrap_content"
                             android:text="01"
                             android:textColor="@color/pulse_navy"
-                            android:textSize="20sp"
+                            android:textSize="18sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -155,13 +326,12 @@
                             android:textStyle="bold" />
                     </LinearLayout>
 
-                    <!-- Details -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_toEndOf="@+id/llDateBox1"
                         android:layout_toStartOf="@+id/ivChevron1"
-                        android:layout_marginStart="16dp"
+                        android:layout_marginStart="14dp"
                         android:orientation="vertical">
 
                         <TextView
@@ -176,7 +346,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Dr. Michael Patel"
-                            android:textColor="@color/pulse_text_main"
+                            android:textColor="@color/pulse_navy"
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
@@ -185,7 +355,7 @@
                             android:layout_height="wrap_content"
                             android:text="General Check-up"
                             android:textColor="@color/pulse_text_muted"
-                            android:textSize="13sp" />
+                            android:textSize="12sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -194,7 +364,7 @@
                             android:background="@drawable/bg_pill_light_teal"
                             android:paddingHorizontal="10dp"
                             android:paddingVertical="3dp"
-                            android:text="Confirmed"
+                            android:text="• Confirmed"
                             android:textColor="@color/pulse_teal"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -202,8 +372,8 @@
 
                     <ImageView
                         android:id="@+id/ivChevron1"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:src="@drawable/ic_chevron_right" />
@@ -226,9 +396,9 @@
 
                     <LinearLayout
                         android:id="@+id/llDateBox2"
-                        android:layout_width="64dp"
-                        android:layout_height="64dp"
-                        android:background="@color/pulse_light_teal"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:background="@drawable/bg_icon_square"
                         android:gravity="center"
                         android:orientation="vertical"
                         android:padding="4dp">
@@ -246,7 +416,7 @@
                             android:layout_height="wrap_content"
                             android:text="12"
                             android:textColor="@color/pulse_navy"
-                            android:textSize="20sp"
+                            android:textSize="18sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -263,7 +433,7 @@
                         android:layout_height="wrap_content"
                         android:layout_toEndOf="@+id/llDateBox2"
                         android:layout_toStartOf="@+id/ivChevron2"
-                        android:layout_marginStart="16dp"
+                        android:layout_marginStart="14dp"
                         android:orientation="vertical">
 
                         <TextView
@@ -278,7 +448,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Dr. Sarah Jacobs"
-                            android:textColor="@color/pulse_text_main"
+                            android:textColor="@color/pulse_navy"
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
@@ -287,7 +457,7 @@
                             android:layout_height="wrap_content"
                             android:text="Follow-up Visit"
                             android:textColor="@color/pulse_text_muted"
-                            android:textSize="13sp" />
+                            android:textSize="12sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -296,7 +466,7 @@
                             android:background="@drawable/bg_pill_light_teal"
                             android:paddingHorizontal="10dp"
                             android:paddingVertical="3dp"
-                            android:text="Confirmed"
+                            android:text="• Confirmed"
                             android:textColor="@color/pulse_teal"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -304,8 +474,8 @@
 
                     <ImageView
                         android:id="@+id/ivChevron2"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:src="@drawable/ic_chevron_right" />
@@ -328,9 +498,9 @@
 
                     <LinearLayout
                         android:id="@+id/llDateBox3"
-                        android:layout_width="64dp"
-                        android:layout_height="64dp"
-                        android:background="@color/pulse_light_teal"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:background="@drawable/bg_icon_square"
                         android:gravity="center"
                         android:orientation="vertical"
                         android:padding="4dp">
@@ -348,7 +518,7 @@
                             android:layout_height="wrap_content"
                             android:text="22"
                             android:textColor="@color/pulse_navy"
-                            android:textSize="20sp"
+                            android:textSize="18sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -365,7 +535,7 @@
                         android:layout_height="wrap_content"
                         android:layout_toEndOf="@+id/llDateBox3"
                         android:layout_toStartOf="@+id/ivChevron3"
-                        android:layout_marginStart="16dp"
+                        android:layout_marginStart="14dp"
                         android:orientation="vertical">
 
                         <TextView
@@ -380,7 +550,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Dr. Michael Patel"
-                            android:textColor="@color/pulse_text_main"
+                            android:textColor="@color/pulse_navy"
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
@@ -389,7 +559,7 @@
                             android:layout_height="wrap_content"
                             android:text="Consultation"
                             android:textColor="@color/pulse_text_muted"
-                            android:textSize="13sp" />
+                            android:textSize="12sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -398,7 +568,7 @@
                             android:background="@drawable/bg_pill_light_teal"
                             android:paddingHorizontal="10dp"
                             android:paddingVertical="3dp"
-                            android:text="Confirmed"
+                            android:text="• Confirmed"
                             android:textColor="@color/pulse_teal"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -406,8 +576,8 @@
 
                     <ImageView
                         android:id="@+id/ivChevron3"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:src="@drawable/ic_chevron_right" />
@@ -417,19 +587,30 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Bottom Button: Book New Appointment -->
+    <!-- Floating CTA Button: + Book new appointment -->
     <Button
         android:id="@+id/btnBookNew"
-        android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:layout_margin="16dp"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginBottom="16dp"
         android:backgroundTint="@color/pulse_teal"
-        android:text="📅  Book New Appointment"
+        android:paddingHorizontal="20dp"
+        android:text="+ Book new appointment"
         android:textAllCaps="false"
         android:textColor="@color/white"
-        android:textSize="15sp"
+        android:textSize="14sp"
         android:textStyle="bold"
-        app:cornerRadius="26dp"
+        app:cornerRadius="24dp"
+        app:layout_constraintBottom_toTopOf="@+id/bottomNavLayout"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Included Bottom Nav -->
+    <include
+        android:id="@+id/bottomNavLayout"
+        layout="@layout/inc_bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
         app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

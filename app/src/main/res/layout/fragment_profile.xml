@@ -36,13 +36,23 @@
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
-                <ImageView
+                <FrameLayout
                     android:id="@+id/btnSettings"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
                     android:layout_alignParentEnd="true"
-                    android:src="@drawable/ic_settings"
-                    app:tint="@color/white" />
+                    android:background="@drawable/bg_pill_teal"
+                    android:backgroundTint="#1D2D59"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_settings"
+                        app:tint="@color/white" />
+                </FrameLayout>
             </RelativeLayout>
 
             <!-- Avatar & User Info (overlapping top header) -->
@@ -54,18 +64,20 @@
                 android:orientation="vertical">
 
                 <FrameLayout
-                    android:layout_width="88dp"
-                    android:layout_height="88dp"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
                     android:background="@drawable/bg_step_active"
-                    android:backgroundTint="@color/pulse_light_teal"
-                    android:elevation="4dp"
-                    android:padding="4dp">
+                    android:backgroundTint="@color/pulse_teal"
+                    android:elevation="4dp">
 
-                    <ImageView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:src="@drawable/ic_profile"
-                        app:tint="@color/pulse_navy" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="TM"
+                        android:textColor="@color/white"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
                 </FrameLayout>
 
                 <TextView
@@ -103,7 +115,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <!-- Personal Information -->
+                    <!-- Personal information -->
                     <RelativeLayout
                         android:id="@+id/itemPersonalInfo"
                         android:layout_width="match_parent"
@@ -115,26 +127,28 @@
 
                         <ImageView
                             android:id="@+id/ic1"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
                             android:layout_centerVertical="true"
+                            android:background="@drawable/bg_icon_square"
+                            android:padding="8dp"
                             android:src="@drawable/ic_user"
-                            app:tint="@color/pulse_navy" />
+                            app:tint="@color/pulse_teal" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_centerVertical="true"
-                            android:layout_marginStart="16dp"
+                            android:layout_marginStart="14dp"
                             android:layout_toEndOf="@+id/ic1"
-                            android:text="Personal Information"
+                            android:text="Personal information"
                             android:textColor="@color/pulse_navy"
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
                             android:layout_alignParentEnd="true"
                             android:layout_centerVertical="true"
                             android:src="@drawable/ic_chevron_right" />
@@ -146,7 +160,7 @@
                         android:layout_marginHorizontal="20dp"
                         android:background="@color/pulse_border" />
 
-                    <!-- Medical History -->
+                    <!-- Medical history -->
                     <RelativeLayout
                         android:id="@+id/itemMedicalHistory"
                         android:layout_width="match_parent"
@@ -158,26 +172,28 @@
 
                         <ImageView
                             android:id="@+id/ic2"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
                             android:layout_centerVertical="true"
+                            android:background="@drawable/bg_icon_square"
+                            android:padding="8dp"
                             android:src="@drawable/ic_records"
-                            app:tint="@color/pulse_navy" />
+                            app:tint="@color/pulse_teal" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_centerVertical="true"
-                            android:layout_marginStart="16dp"
+                            android:layout_marginStart="14dp"
                             android:layout_toEndOf="@+id/ic2"
-                            android:text="Medical History"
+                            android:text="Medical history"
                             android:textColor="@color/pulse_navy"
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
                             android:layout_alignParentEnd="true"
                             android:layout_centerVertical="true"
                             android:src="@drawable/ic_chevron_right" />
@@ -201,17 +217,19 @@
 
                         <ImageView
                             android:id="@+id/ic3"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
                             android:layout_centerVertical="true"
+                            android:background="@drawable/bg_icon_square"
+                            android:padding="8dp"
                             android:src="@drawable/ic_settings"
-                            app:tint="@color/pulse_navy" />
+                            app:tint="@color/pulse_teal" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_centerVertical="true"
-                            android:layout_marginStart="16dp"
+                            android:layout_marginStart="14dp"
                             android:layout_toEndOf="@+id/ic3"
                             android:text="Settings"
                             android:textColor="@color/pulse_navy"
@@ -219,8 +237,8 @@
                             android:textStyle="bold" />
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
                             android:layout_alignParentEnd="true"
                             android:layout_centerVertical="true"
                             android:src="@drawable/ic_chevron_right" />
@@ -232,7 +250,7 @@
                         android:layout_marginHorizontal="20dp"
                         android:background="@color/pulse_border" />
 
-                    <!-- Help & Support -->
+                    <!-- Help & support -->
                     <RelativeLayout
                         android:id="@+id/itemHelp"
                         android:layout_width="match_parent"
@@ -244,26 +262,28 @@
 
                         <ImageView
                             android:id="@+id/ic4"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
                             android:layout_centerVertical="true"
+                            android:background="@drawable/bg_icon_square"
+                            android:padding="8dp"
                             android:src="@drawable/ic_help"
-                            app:tint="@color/pulse_navy" />
+                            app:tint="@color/pulse_teal" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_centerVertical="true"
-                            android:layout_marginStart="16dp"
+                            android:layout_marginStart="14dp"
                             android:layout_toEndOf="@+id/ic4"
-                            android:text="Help &amp; Support"
+                            android:text="Help &amp; support"
                             android:textColor="@color/pulse_navy"
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
                             android:layout_alignParentEnd="true"
                             android:layout_centerVertical="true"
                             android:src="@drawable/ic_chevron_right" />
@@ -287,17 +307,19 @@
 
                         <ImageView
                             android:id="@+id/ic5"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
                             android:layout_centerVertical="true"
+                            android:background="@drawable/bg_icon_square"
+                            android:padding="8dp"
                             android:src="@drawable/ic_info"
-                            app:tint="@color/pulse_navy" />
+                            app:tint="@color/pulse_teal" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_centerVertical="true"
-                            android:layout_marginStart="16dp"
+                            android:layout_marginStart="14dp"
                             android:layout_toEndOf="@+id/ic5"
                             android:text="About PulsePoint"
                             android:textColor="@color/pulse_navy"
@@ -305,8 +327,8 @@
                             android:textStyle="bold" />
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
                             android:layout_alignParentEnd="true"
                             android:layout_centerVertical="true"
                             android:src="@drawable/ic_chevron_right" />
@@ -314,7 +336,7 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Log Out Button -->
+            <!-- Log out Button -->
             <Button
                 android:id="@+id/btnLogout"
                 android:layout_width="match_parent"
@@ -323,7 +345,7 @@
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="32dp"
                 android:backgroundTint="@color/pulse_navy"
-                android:text="Log Out"
+                android:text="Log out"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="15sp"
