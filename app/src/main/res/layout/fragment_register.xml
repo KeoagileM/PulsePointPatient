@@ -167,6 +167,35 @@
                     android:textColor="@color/pulse_text_main" />
             </com.google.android.material.textfield.TextInputLayout>
 
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilDateOfBirth"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:boxCornerRadiusBottomEnd="16dp"
+                app:boxCornerRadiusBottomStart="16dp"
+                app:boxCornerRadiusTopEnd="16dp"
+                app:boxCornerRadiusTopStart="16dp"
+                app:boxStrokeColor="@color/pulse_teal"
+                app:hintTextColor="@color/pulse_teal"
+                app:startIconDrawable="@drawable/ic_user"
+                app:startIconTint="@color/pulse_text_muted"
+                app:layout_constraintTop_toBottomOf="@id/tilPhone">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etDateOfBirth"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Date of birth"
+                    android:focusable="false"
+                    android:clickable="true"
+                    android:inputType="none"
+                    android:textColor="@color/pulse_text_main" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
             <!-- 4. Password -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilPassword"
@@ -183,7 +212,7 @@
                 app:hintTextColor="@color/pulse_teal"
                 app:startIconDrawable="@drawable/ic_settings"
                 app:startIconTint="@color/pulse_text_muted"
-                app:layout_constraintTop_toBottomOf="@+id/tilPhone">
+                app:layout_constraintTop_toBottomOf="@+id/tilDateOfBirth">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etPassword"
@@ -286,6 +315,7 @@
 
                     <!-- Penicillin (Selected) -->
                     <TextView
+                        android:id="@+id/chipPenicillin"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
@@ -299,19 +329,21 @@
 
                     <!-- Peanuts (Selected) -->
                     <TextView
+                        android:id="@+id/chipPeanuts"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
                         android:background="@drawable/bg_pill_teal"
                         android:paddingHorizontal="14dp"
                         android:paddingVertical="8dp"
-                        android:text="✓ Peanuts"
+                        android:text="Peanuts"
                         android:textColor="@color/white"
                         android:textSize="13sp"
                         android:textStyle="bold" />
 
                     <!-- Latex (Unselected) -->
                     <TextView
+                        android:id="@+id/chipLatex"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:background="@drawable/bg_search_input"
@@ -331,6 +363,7 @@
 
                     <!-- Pollen -->
                     <TextView
+                        android:id="@+id/chipPollen"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
@@ -343,6 +376,7 @@
 
                     <!-- None known -->
                     <TextView
+                        android:id="@+id/chipNone"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
@@ -355,6 +389,7 @@
 
                     <!-- + Add other -->
                     <TextView
+                        android:id="@+id/chipOther"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:background="@drawable/bg_pill_dashed"
