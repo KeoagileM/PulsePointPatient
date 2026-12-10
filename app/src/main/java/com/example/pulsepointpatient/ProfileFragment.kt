@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 
@@ -20,9 +21,12 @@ class ProfileFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        view.findViewById<View>(R.id.btnLogout)?.setOnClickListener {
-            findNavController().navigate(R.id.action_profileFragment_to_loginFragment)
-        }
+        // Show the real logged-in person instead of the sample "Thabo Mokoena"
+        view.findViewById<TextView>(R.id.tvUserName)?.text = SessionManager.displayName()
+        view.findViewById<TextView>(R.id.tvUserEmail)?.text = SessionManager.getEmail().orEmpty()
+        view.findViewById<TextView>(R.id.tvProfileInitials)?.text = SessionManager.initials()
+
+        view.findViewById<View>(R.id.btnLogout)?.setOnClickListener { confirmLogout() }
 
         view.findViewById<View>(R.id.btnSettings)?.setOnClickListener {
             findNavController().navigate(R.id.action_profileFragment_to_dashboardFragment)
@@ -45,6 +49,21 @@ class ProfileFragment : Fragment() {
         }
 
         setupBottomNav(view)
+    }
+
+    private fun confirmLogout() {
+        AlertDialog.Builder(requireContext())
+            .setTitle("Log out")
+            .setMessage("Are you sure you want to log out?")
+            .setNegativeButton("Cancel", null)
+            .setPositiveButton("Log out") { _, _ ->
+                if (view == null) return@setPositiveButton
+
+                // Before, "Log out" only changed screens and the login token stayed on the phone.
+                SessionManager.clearSession()
+                findNavController().navigate(R.id.action_profileFragment_to_loginFragment)
+            }
+            .show()
     }
 
     private fun setupBottomNav(view: View) {

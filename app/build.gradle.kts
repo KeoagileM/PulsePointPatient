@@ -29,6 +29,11 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
+    // Lets ApiClient ask "is this a debug build?" (BuildConfig.DEBUG)
+    buildFeatures {
+        buildConfig = true
+    }
 }
 
 dependencies {

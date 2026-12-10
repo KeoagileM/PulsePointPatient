@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import java.util.Calendar
 
 class DashboardFragment : Fragment() {
 
@@ -19,6 +20,8 @@ class DashboardFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        showWelcome(view)
 
         // Notification Icon
         view.findViewById<View>(R.id.flNotificationIcon)?.setOnClickListener {
@@ -46,6 +49,20 @@ class DashboardFragment : Fragment() {
         }
 
         setupBottomNav(view)
+    }
+
+    /** Greeting by time of day, plus the real name and initials of whoever logged in. */
+    private fun showWelcome(view: View) {
+        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        val greeting = when {
+            hour < 12 -> "Good morning"
+            hour < 18 -> "Good afternoon"
+            else -> "Good evening"
+        }
+
+        view.findViewById<TextView>(R.id.tvGreeting)?.text = greeting
+        view.findViewById<TextView>(R.id.tvDashName)?.text = SessionManager.displayName()
+        view.findViewById<TextView>(R.id.tvDashInitials)?.text = SessionManager.initials()
     }
 
     private fun setupBottomNav(view: View) {
