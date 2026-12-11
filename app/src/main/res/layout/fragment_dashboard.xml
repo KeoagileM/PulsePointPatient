@@ -27,7 +27,7 @@
                 android:paddingHorizontal="24dp"
                 android:paddingTop="36dp">
 
-                <!-- Avatar Circle: TM -->
+                <!-- Avatar Circle -->
                 <FrameLayout
                     android:id="@+id/flAvatar"
                     android:layout_width="44dp"
@@ -37,6 +37,7 @@
                     android:backgroundTint="@color/pulse_teal">
 
                     <TextView
+                        android:id="@+id/tvDashInitials"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
@@ -56,6 +57,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/tvGreeting"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Good morning"
@@ -63,6 +65,7 @@
                         android:textSize="13sp" />
 
                     <TextView
+                        android:id="@+id/tvDashName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
@@ -91,14 +94,21 @@
                         android:src="@drawable/ic_bell"
                         app:tint="@color/white" />
 
-                    <!-- Red Notification Dot -->
-                    <View
-                        android:layout_width="8dp"
-                        android:layout_height="8dp"
+                    <!-- Red Notification Badge Count -->
+                    <TextView
+                        android:id="@+id/tvNotificationBadge"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
                         android:layout_gravity="top|end"
-                        android:layout_margin="8dp"
+                        android:layout_margin="2dp"
                         android:background="@drawable/bg_step_active"
-                        android:backgroundTint="@color/pulse_red_badge" />
+                        android:backgroundTint="@color/pulse_red_badge"
+                        android:gravity="center"
+                        android:text="3"
+                        android:textColor="@color/white"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
                 </FrameLayout>
             </RelativeLayout>
 
@@ -110,6 +120,86 @@
                 android:orientation="vertical"
                 android:paddingHorizontal="20dp"
                 android:paddingBottom="24dp">
+
+                <!-- Patient Info Card -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="3dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <!-- Row 1: Patient # on Left, Last Visit Date on Right -->
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/tvPatientNumber"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentStart="true"
+                                android:layout_centerVertical="true"
+                                android:background="@drawable/bg_pill_light_teal"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="3dp"
+                                android:text="Patient #: PAT-10023"
+                                android:textColor="@color/pulse_teal"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvLastVisitDate"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentEnd="true"
+                                android:layout_centerVertical="true"
+                                android:text="11 Dec 2026"
+                                android:textColor="@color/pulse_text_muted"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                        </RelativeLayout>
+
+                        <!-- Row 2: Last Visit Doctor & Diagnosis description -->
+                        <TextView
+                            android:id="@+id/tvLastVisit"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="Last visit: Dr. Sarah Jacobs (Hypertension)"
+                            android:textColor="@color/pulse_navy"
+                            android:textSize="13sp" />
+
+                        <!-- Row 3: Allergies Warning Pill -->
+                        <LinearLayout
+                            android:id="@+id/llDashAllergies"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/bg_pill_light_teal"
+                            android:backgroundTint="#FFF3E0"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="6dp"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:id="@+id/tvDashAllergies"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="⚠️ Allergies: Penicillin"
+                                android:textColor="#E65100"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
 
                 <!-- 2. Next Appointment Card -->
                 <androidx.cardview.widget.CardView
@@ -126,122 +216,182 @@
                         android:orientation="vertical"
                         android:padding="20dp">
 
-                        <!-- Header Row: NEXT APPOINTMENT & Badge -->
-                        <RelativeLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentStart="true"
-                                android:layout_centerVertical="true"
-                                android:letterSpacing="0.05"
-                                android:text="NEXT APPOINTMENT"
-                                android:textColor="@color/pulse_teal"
-                                android:textSize="12sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentEnd="true"
-                                android:background="@drawable/bg_pill_light_teal"
-                                android:paddingHorizontal="12dp"
-                                android:paddingVertical="4dp"
-                                android:text="In 2 days"
-                                android:textColor="@color/pulse_teal"
-                                android:textSize="11sp"
-                                android:textStyle="bold" />
-                        </RelativeLayout>
-
-                        <!-- Doctor Info Row -->
-                        <RelativeLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="16dp">
-
-                            <FrameLayout
-                                android:id="@+id/flDocAvatar"
-                                android:layout_width="44dp"
-                                android:layout_height="44dp"
-                                android:layout_alignParentStart="true"
-                                android:background="@drawable/bg_pill_light_teal">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_gravity="center"
-                                    android:text="MP"
-                                    android:textColor="@color/pulse_teal"
-                                    android:textSize="14sp"
-                                    android:textStyle="bold" />
-                            </FrameLayout>
-
-                            <LinearLayout
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_toEndOf="@+id/flDocAvatar"
-                                android:layout_marginStart="14dp"
-                                android:layout_centerVertical="true"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:id="@+id/tvApptDoctor"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Dr. Michael Patel"
-                                    android:textColor="@color/pulse_navy"
-                                    android:textSize="16sp"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:id="@+id/tvApptDate"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="2dp"
-                                    android:text="Mon, 1 Dec 2025 · 09:30 AM"
-                                    android:textColor="@color/pulse_text_muted"
-                                    android:textSize="13sp" />
-                            </LinearLayout>
-                        </RelativeLayout>
-
-                        <!-- Action Buttons Row -->
+                        <!-- Has Upcoming Appointment Content -->
                         <LinearLayout
+                            android:id="@+id/llHasNextAppointment"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="16dp"
-                            android:orientation="horizontal">
+                            android:orientation="vertical">
+
+                            <!-- Header Row: NEXT APPOINTMENT & Badge -->
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentStart="true"
+                                    android:layout_centerVertical="true"
+                                    android:letterSpacing="0.05"
+                                    android:text="NEXT APPOINTMENT"
+                                    android:textColor="@color/pulse_teal"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tvWhenLabel"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentEnd="true"
+                                    android:background="@drawable/bg_pill_light_teal"
+                                    android:paddingHorizontal="12dp"
+                                    android:paddingVertical="4dp"
+                                    android:text="In 2 days"
+                                    android:textColor="@color/pulse_teal"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold" />
+                            </RelativeLayout>
+
+                            <!-- Doctor Info Row -->
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="16dp">
+
+                                <FrameLayout
+                                    android:id="@+id/flDocAvatar"
+                                    android:layout_width="44dp"
+                                    android:layout_height="44dp"
+                                    android:layout_alignParentStart="true"
+                                    android:background="@drawable/bg_pill_light_teal">
+
+                                    <TextView
+                                        android:id="@+id/tvDocInitials"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="center"
+                                        android:text="MP"
+                                        android:textColor="@color/pulse_teal"
+                                        android:textSize="14sp"
+                                        android:textStyle="bold" />
+                                </FrameLayout>
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_toEndOf="@+id/flDocAvatar"
+                                    android:layout_marginStart="14dp"
+                                    android:layout_centerVertical="true"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:id="@+id/tvApptDoctor"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Dr. Michael Patel"
+                                        android:textColor="@color/pulse_navy"
+                                        android:textSize="16sp"
+                                        android:textStyle="bold" />
+
+                                    <TextView
+                                        android:id="@+id/tvApptSpec"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="General Practitioner"
+                                        android:textColor="@color/pulse_text_muted"
+                                        android:textSize="11sp" />
+
+                                    <TextView
+                                        android:id="@+id/tvApptDate"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="2dp"
+                                        android:text="Mon, 1 Dec 2025 · 09:30 AM"
+                                        android:textColor="@color/pulse_teal"
+                                        android:textSize="13sp"
+                                        android:textStyle="bold" />
+                                </LinearLayout>
+                            </RelativeLayout>
+
+                            <!-- Action Buttons Row -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="16dp"
+                                android:orientation="horizontal">
+
+                                <Button
+                                    android:id="@+id/btnViewDetails"
+                                    android:layout_width="0dp"
+                                    android:layout_height="44dp"
+                                    android:layout_weight="1"
+                                    android:layout_marginEnd="6dp"
+                                    android:backgroundTint="@color/pulse_navy"
+                                    android:text="View details"
+                                    android:textAllCaps="false"
+                                    android:textColor="@color/white"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold"
+                                    app:cornerRadius="12dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnReschedule"
+                                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                    android:layout_width="0dp"
+                                    android:layout_height="44dp"
+                                    android:layout_weight="1"
+                                    android:layout_marginStart="6dp"
+                                    android:text="Reschedule"
+                                    android:textAllCaps="false"
+                                    android:textColor="@color/pulse_navy"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold"
+                                    app:cornerRadius="12dp"
+                                    app:strokeColor="@color/pulse_border"
+                                    app:strokeWidth="1dp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- No Upcoming Appointment View -->
+                        <LinearLayout
+                            android:id="@+id/llNoAppointment"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingVertical="12dp"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="No upcoming appointments"
+                                android:textColor="@color/pulse_navy"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="Stay proactive by booking your next consultation."
+                                android:textColor="@color/pulse_text_muted"
+                                android:textSize="12sp" />
 
                             <Button
-                                android:id="@+id/btnViewDetails"
-                                android:layout_width="0dp"
-                                android:layout_height="44dp"
-                                android:layout_weight="1"
-                                android:layout_marginEnd="6dp"
-                                android:backgroundTint="@color/pulse_navy"
-                                android:text="View details"
+                                android:id="@+id/btnBookAppointmentNow"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:layout_marginTop="12dp"
+                                android:backgroundTint="@color/pulse_teal"
+                                android:paddingHorizontal="20dp"
+                                android:text="+ Book Appointment"
                                 android:textAllCaps="false"
                                 android:textColor="@color/white"
                                 android:textSize="13sp"
                                 android:textStyle="bold"
-                                app:cornerRadius="12dp" />
-
-                            <com.google.android.material.button.MaterialButton
-                                android:id="@+id/btnReschedule"
-                                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                                android:layout_width="0dp"
-                                android:layout_height="44dp"
-                                android:layout_weight="1"
-                                android:layout_marginStart="6dp"
-                                android:text="Reschedule"
-                                android:textAllCaps="false"
-                                android:textColor="@color/pulse_navy"
-                                android:textSize="13sp"
-                                android:textStyle="bold"
-                                app:cornerRadius="12dp"
-                                app:strokeColor="@color/pulse_border"
-                                app:strokeWidth="1dp" />
+                                app:cornerRadius="20dp" />
                         </LinearLayout>
 
                     </LinearLayout>
@@ -559,6 +709,7 @@
 
                 <!-- 5. Medication Dosage Card -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/cardMedication"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -591,6 +742,7 @@
                             android:orientation="vertical">
 
                             <TextView
+                                android:id="@+id/tvDashMedName"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Metformin 500mg"
@@ -599,10 +751,11 @@
                                 android:textStyle="bold" />
 
                             <TextView
+                                android:id="@+id/tvDashMedDosage"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Next dose · 1:00 PM"
+                                android:text="1 tablet twice daily with meals"
                                 android:textColor="@color/pulse_text_muted"
                                 android:textSize="12sp" />
                         </LinearLayout>
@@ -627,6 +780,7 @@
 
                 <!-- 6. Teal Banner: Your health matters -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/cardHealthBanner"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"

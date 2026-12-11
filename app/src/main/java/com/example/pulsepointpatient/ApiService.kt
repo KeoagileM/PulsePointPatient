@@ -94,16 +94,88 @@ data class AppointmentSlotDto(
 
 data class MedicalRecordDto(
     val consultationId: Int,
+    val appointmentId: Int = 0,
     val date: String,
-    val doctorName: String,
-    val diagnosis: String,
+    val doctorId: Int = 0,
+    val doctorName: String = "",
+    val specialization: String = "",
+    val reason: String = "",
+    val diagnosis: String = "",
     val prescriptions: List<PrescriptionItemDto> = emptyList()
 )
 
 data class PrescriptionItemDto(
+    val medicationName: String = "",
+    val dosageInstructions: String? = null,
+    val quantity: Int = 0,
+    val form: String? = null,
+    val nappiCode: String? = null,
+    val prescribedAt: String? = null
+)
+
+data class MedicalRecordSummaryDto(
+    val totalConsultations: Int = 0,
+    val totalPrescribedItems: Int = 0,
+    val lastVisit: String? = null,
+    val lastDoctorName: String? = null,
+    val lastDiagnosis: String? = null,
+    val allergies: String = "None"
+)
+
+data class PrescribedMedicationDto(
+    val consultationId: Int,
+    val prescribedAt: String,
+    val doctorName: String,
+    val diagnosis: String,
     val medicationName: String,
     val dosageInstructions: String?,
-    val quantity: Int
+    val quantity: Int,
+    val form: String?
+)
+
+// DASHBOARD
+
+data class DashboardDto(
+    val patientId: Int,
+    val patientNumber: String = "",
+    val fullName: String = "",
+    val initials: String = "",
+    val allergies: String = "None",
+    val unreadNotifications: Int = 0,
+    val upcomingAppointments: Int = 0,
+    val nextAppointment: DashboardAppointmentDto? = null,
+    val lastVisit: DashboardLastVisitDto? = null,
+    val recentMedications: List<DashboardMedicationDto> = emptyList()
+)
+
+data class DashboardAppointmentDto(
+    val appointmentId: Int,
+    val doctorId: Int,
+    val doctorName: String = "",
+    val doctorInitials: String = "",
+    val specialization: String = "",
+    val startTime: String = "",
+    val status: String = "",
+    val reason: String = "",
+    val daysUntil: Int = 0,
+    val whenLabel: String = "",
+    val canCancel: Boolean = false,
+    val canReschedule: Boolean = false
+)
+
+data class DashboardLastVisitDto(
+    val consultationId: Int,
+    val date: String = "",
+    val doctorName: String = "",
+    val diagnosis: String = ""
+)
+
+data class DashboardMedicationDto(
+    val medicationName: String = "",
+    val dosageInstructions: String? = null,
+    val quantity: Int = 0,
+    val prescribedAt: String = "",
+    val doctorName: String = ""
 )
 
 // NOTIFICATIONS
@@ -166,8 +238,27 @@ interface ApiService {
         @Path("id") id: Int
     ): Call<AppointmentDto>
 
+    @GET("api/dashboard")
+    fun getDashboard(): Call<DashboardDto>
+
     @GET("api/medicalrecords")
-    fun getMedicalRecords(): Call<List<MedicalRecordDto>>
+    fun getMedicalRecords(
+        @Query("search") search: String? = null
+    ): Call<List<MedicalRecordDto>>
+
+    @GET("api/medicalrecords/{id}")
+    fun getMedicalRecordDetail(
+        @Path("id") id: Int
+    ): Call<MedicalRecordDto>
+
+    @GET("api/medicalrecords/latest")
+    fun getLatestMedicalRecord(): Call<MedicalRecordDto>
+
+    @GET("api/medicalrecords/summary")
+    fun getMedicalRecordSummary(): Call<MedicalRecordSummaryDto>
+
+    @GET("api/medicalrecords/prescriptions")
+    fun getPrescribedMedications(): Call<List<PrescribedMedicationDto>>
 
     @GET("api/notifications")
     fun getNotifications(): Call<List<NotificationDto>>
