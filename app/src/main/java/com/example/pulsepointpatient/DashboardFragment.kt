@@ -7,7 +7,12 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Locale
 
 class DashboardFragment : Fragment() {
 
@@ -22,6 +27,7 @@ class DashboardFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         showWelcome(view)
+        loadNextAppointment(view)
 
         // Notification Icon
         view.findViewById<View>(R.id.flNotificationIcon)?.setOnClickListener {
@@ -63,6 +69,34 @@ class DashboardFragment : Fragment() {
         view.findViewById<TextView>(R.id.tvGreeting)?.text = greeting
         view.findViewById<TextView>(R.id.tvDashName)?.text = SessionManager.displayName()
         view.findViewById<TextView>(R.id.tvDashInitials)?.text = SessionManager.initials()
+    }
+
+    private fun loadNextAppointment(view: View) {
+        ApiClient.apiService.getNextAppointment().enqueue(object : Callback<AppointmentDto> {
+            override fun onResponse(call: Call<AppointmentDto>, response: Response<AppointmentDto>) {
+                if (!isAdded) return
+                if (response.isSuccessful && response.body() != null) {
+                    val nextAppt = response.body()!!
+                    view.findViewById<TextView>(R.id.tvApptDoctor)?.text = nextAppt.doctorName
+
+                    // Format date/time e.g. "Mon, 1 Dec 2025 · 09:30 AM"
+                    try {
+                        val inFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
+                        val date = inFormat.parse(nextAppt.startTime)
+                        if (date != null) {
+                            val outFormat = SimpleDateFormat("EEE, d MMM yyyy · hh:mm a", Locale.US)
+                            view.findViewById<TextView>(R.id.tvApptDate)?.text = outFormat.format(date)
+                        }
+                    } catch (e: Exception) {
+                        // Keep raw string if parsing fails
+                    }
+                }
+            }
+
+            override fun onFailure(call: Call<AppointmentDto>, t: Throwable) {
+                // Keep default layout values
+            }
+        })
     }
 
     private fun setupBottomNav(view: View) {

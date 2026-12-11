@@ -1,14 +1,16 @@
-
 package com.example.pulsepointpatient
 
+import okhttp3.ResponseBody
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
+import retrofit2.http.Query
 
-//Register
+// REGISTER & LOGIN
+
 data class RegisterRequest(
     val firstName: String,
     val lastName: String,
@@ -19,8 +21,6 @@ data class RegisterRequest(
     val dateOfBirth: String,
     val allergies: String?
 )
-
-// LOGIN
 
 data class LoginRequest(
     val email: String,
@@ -65,16 +65,29 @@ data class AppointmentDto(
     val appointmentId: Int,
     val doctorId: Int?,
     val doctorName: String,
+    val specialization: String? = null,
     val startTime: String,
     val endTime: String,
     val status: String,
-    val reason: String
+    val reason: String,
+    val canCancel: Boolean? = false,
+    val canReschedule: Boolean? = false
 )
 
 data class CreateAppointmentRequest(
     val doctorId: Int,
     val startTime: String,
     val reason: String
+)
+
+data class RescheduleAppointmentRequest(
+    val startTime: String
+)
+
+data class AppointmentSlotDto(
+    val startTime: String,
+    val time: String,
+    val isAvailable: Boolean
 )
 
 // MEDICAL RECORDS
@@ -105,7 +118,7 @@ data class NotificationDto(
     val senderName: String
 )
 
-// API SERVICE
+// API SERVICE INTERFACE
 
 interface ApiService {
 
@@ -113,6 +126,7 @@ interface ApiService {
     fun register(
         @Body request: RegisterRequest
     ): Call<LoginResponse>
+
     @POST("api/auth/login")
     fun login(
         @Body request: LoginRequest
@@ -127,10 +141,30 @@ interface ApiService {
     @GET("api/appointments")
     fun getAppointments(): Call<List<AppointmentDto>>
 
+    @GET("api/appointments/next")
+    fun getNextAppointment(): Call<AppointmentDto>
+
+    @GET("api/appointments/availability")
+    fun getAvailability(
+        @Query("doctorId") doctorId: Int,
+        @Query("date") date: String
+    ): Call<List<AppointmentSlotDto>>
+
     @POST("api/appointments")
     fun bookAppointment(
         @Body request: CreateAppointmentRequest
-    ): Call<okhttp3.ResponseBody>
+    ): Call<AppointmentDto>
+
+    @PUT("api/appointments/{id}/reschedule")
+    fun rescheduleAppointment(
+        @Path("id") id: Int,
+        @Body request: RescheduleAppointmentRequest
+    ): Call<AppointmentDto>
+
+    @PUT("api/appointments/{id}/cancel")
+    fun cancelAppointment(
+        @Path("id") id: Int
+    ): Call<AppointmentDto>
 
     @GET("api/medicalrecords")
     fun getMedicalRecords(): Call<List<MedicalRecordDto>>
@@ -141,8 +175,8 @@ interface ApiService {
     @PUT("api/notifications/{id}/read")
     fun markNotificationAsRead(
         @Path("id") id: Int
-    ): Call<okhttp3.ResponseBody>
+    ): Call<ResponseBody>
 
     @PUT("api/notifications/read-all")
-    fun markAllNotificationsAsRead(): Call<okhttp3.ResponseBody>
+    fun markAllNotificationsAsRead(): Call<ResponseBody>
 }
