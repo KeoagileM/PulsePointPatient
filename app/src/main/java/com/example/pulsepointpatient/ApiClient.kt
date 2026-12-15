@@ -9,7 +9,7 @@ import java.util.concurrent.TimeUnit
 object ApiClient {
 
     // 10.0.2.2 is how the Android emulator reaches "localhost" on your PC.
-    private const val BASE_URL = "https://clinic360-api.onrender.com/"
+    private const val BASE_URL = "https://clinic360-api-elxk.onrender.com"
 
     // Level.BODY printed passwords and login tokens into Logcat. Now only the
     // request line is logged, and only in debug builds.
