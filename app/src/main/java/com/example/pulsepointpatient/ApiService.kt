@@ -49,6 +49,19 @@ data class PatientProfileDto(
     val allergies: String?
 )
 
+data class UpdateProfileRequest(
+    val firstName: String,
+    val lastName: String,
+    val phoneNumber: String?,
+    val dateOfBirth: String,
+    val allergies: String = "None"
+)
+
+data class ChangePasswordRequest(
+    val currentPassword: String,
+    val newPassword: String
+)
+
 // DOCTORS
 
 data class DoctorDto(
@@ -206,6 +219,21 @@ interface ApiService {
 
     @GET("api/patients/me")
     fun getMyProfile(): Call<PatientProfileDto>
+
+    @PUT("api/patients/me")
+    fun updateProfile(
+        @Body request: UpdateProfileRequest
+    ): Call<PatientProfileDto>
+
+    @POST("api/auth/change-password")
+    fun changePassword(
+        @Body request: ChangePasswordRequest
+    ): Call<ResponseBody>
+
+    @PUT("api/patients/me/password")
+    fun changePatientPassword(
+        @Body request: ChangePasswordRequest
+    ): Call<ResponseBody>
 
     @GET("api/doctors")
     fun getDoctors(): Call<List<DoctorDto>>

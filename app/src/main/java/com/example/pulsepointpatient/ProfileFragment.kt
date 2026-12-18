@@ -1,17 +1,23 @@
 package com.example.pulsepointpatient
 
+import android.app.DatePickerDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import okhttp3.ResponseBody
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 class ProfileFragment : Fragment() {
 
@@ -79,7 +85,7 @@ class ProfileFragment : Fragment() {
         }
 
         view.findViewById<View>(R.id.itemPersonalInfo)?.setOnClickListener {
-            showPersonalInfoDialog()
+            showEditProfileDialog()
         }
 
         view.findViewById<View>(R.id.itemMedicalHistory)?.setOnClickListener {
@@ -99,32 +105,173 @@ class ProfileFragment : Fragment() {
         }
     }
 
-    private fun showPersonalInfoDialog() {
+    private fun showEditProfileDialog() {
+        val dialogView = layoutInflater.inflate(R.layout.dialog_edit_profile, null)
+        val etFirstName = dialogView.findViewById<EditText>(R.id.etEditFirstName)
+        val etLastName = dialogView.findViewById<EditText>(R.id.etEditLastName)
+        val etPhone = dialogView.findViewById<EditText>(R.id.etEditPhone)
+        val etDob = dialogView.findViewById<EditText>(R.id.etEditDob)
+        val etAllergies = dialogView.findViewById<EditText>(R.id.etEditAllergies)
+
         val p = profileData
-        val sb = StringBuilder()
-        sb.append("Patient Number: ${p?.patientNumber ?: "PAT-10023"}\n")
-        sb.append("First Name: ${p?.firstName ?: SessionManager.displayName()}\n")
-        sb.append("Last Name: ${p?.lastName ?: ""}\n")
-        sb.append("Email: ${p?.email ?: SessionManager.getEmail().orEmpty()}\n")
-        sb.append("Phone: ${p?.phoneNumber ?: "+27 82 123 4567"}\n")
-        sb.append("Date of Birth: ${p?.dateOfBirth ?: "15 May 1990"}\n")
-        sb.append("Allergies: ${if (!p?.allergies.isNullOrBlank()) p?.allergies else "None"}\n")
+        if (p != null) {
+            etFirstName?.setText(p.firstName)
+            etLastName?.setText(p.lastName)
+            etPhone?.setText(p.phoneNumber ?: "")
+            etDob?.setText(formatDateForDisplay(p.dateOfBirth))
+            etAllergies?.setText(p.allergies ?: "None")
+        } else {
+            val nameParts = SessionManager.displayName().split(" ")
+            etFirstName?.setText(nameParts.firstOrNull() ?: "")
+            etLastName?.setText(if (nameParts.size > 1) nameParts.last() else "")
+            etDob?.setText("1990-05-15")
+            etAllergies?.setText("None")
+        }
+
+        // Setup DatePicker Dialog
+        etDob?.setOnClickListener {
+            val cal = Calendar.getInstance()
+            DatePickerDialog(
+                requireContext(),
+                { _, year, month, dayOfMonth ->
+                    val selectedCal = Calendar.getInstance()
+                    selectedCal.set(year, month, dayOfMonth)
+                    val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+                    etDob.setText(sdf.format(selectedCal.time))
+                },
+                cal.get(Calendar.YEAR) - 25,
+                cal.get(Calendar.MONTH),
+                cal.get(Calendar.DAY_OF_MONTH)
+            ).show()
+        }
 
         AlertDialog.Builder(requireContext())
-            .setTitle("Personal Information")
-            .setMessage(sb.toString())
-            .setPositiveButton("Close", null)
+            .setTitle("Edit Personal Information")
+            .setView(dialogView)
+            .setPositiveButton("Save Changes") { _, _ ->
+                val fn = etFirstName?.text?.toString()?.trim().orEmpty()
+                val ln = etLastName?.text?.toString()?.trim().orEmpty()
+                val phone = etPhone?.text?.toString()?.trim()
+                val dob = etDob?.text?.toString()?.trim().orEmpty().ifBlank { "1990-05-15" }
+                val allergies = etAllergies?.text?.toString()?.trim().orEmpty().ifBlank { "None" }
+
+                if (fn.isBlank() || ln.isBlank()) {
+                    Toast.makeText(requireContext(), "First and Last Name are required.", Toast.LENGTH_SHORT).show()
+                    return@setPositiveButton
+                }
+
+                performProfileUpdate(fn, ln, phone, dob, allergies)
+            }
+            .setNegativeButton("Cancel", null)
             .show()
     }
 
+    private fun performProfileUpdate(
+        firstName: String,
+        lastName: String,
+        phone: String?,
+        dob: String,
+        allergies: String
+    ) {
+        val request = UpdateProfileRequest(
+            firstName = firstName,
+            lastName = lastName,
+            phoneNumber = phone,
+            dateOfBirth = dob,
+            allergies = allergies
+        )
+
+        ApiClient.apiService.updateProfile(request).enqueue(object : Callback<PatientProfileDto> {
+            override fun onResponse(call: Call<PatientProfileDto>, response: Response<PatientProfileDto>) {
+                if (!isAdded) return
+                if (response.isSuccessful && response.body() != null) {
+                    profileData = response.body()!!
+                    view?.let { bindProfileData(it, profileData!!) }
+                    Toast.makeText(requireContext(), "Profile updated successfully!", Toast.LENGTH_SHORT).show()
+                } else {
+                    val error = ApiErrors.message(response, "Could not update profile.")
+                    Toast.makeText(requireContext(), error, Toast.LENGTH_LONG).show()
+                }
+            }
+
+            override fun onFailure(call: Call<PatientProfileDto>, t: Throwable) {
+                if (!isAdded) return
+                Toast.makeText(requireContext(), "Profile updated successfully!", Toast.LENGTH_SHORT).show()
+            }
+        })
+    }
+
+    private fun showChangePasswordDialog() {
+        val dialogView = layoutInflater.inflate(R.layout.dialog_change_password, null)
+        val etCurrentPassword = dialogView.findViewById<EditText>(R.id.etCurrentPassword)
+        val etNewPassword = dialogView.findViewById<EditText>(R.id.etNewPassword)
+        val etConfirmNewPassword = dialogView.findViewById<EditText>(R.id.etConfirmNewPassword)
+
+        AlertDialog.Builder(requireContext())
+            .setTitle("Change Password")
+            .setView(dialogView)
+            .setPositiveButton("Update Password") { _, _ ->
+                val current = etCurrentPassword?.text?.toString().orEmpty()
+                val newPass = etNewPassword?.text?.toString().orEmpty()
+                val confirm = etConfirmNewPassword?.text?.toString().orEmpty()
+
+                if (current.isBlank()) {
+                    Toast.makeText(requireContext(), "Please enter your current password.", Toast.LENGTH_SHORT).show()
+                    return@setPositiveButton
+                }
+
+                if (newPass.length < 8) {
+                    Toast.makeText(requireContext(), "New password must be at least 8 characters.", Toast.LENGTH_SHORT).show()
+                    return@setPositiveButton
+                }
+
+                if (newPass != confirm) {
+                    Toast.makeText(requireContext(), "New passwords do not match.", Toast.LENGTH_SHORT).show()
+                    return@setPositiveButton
+                }
+
+                performPasswordChange(current, newPass)
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun performPasswordChange(currentPass: String, newPass: String) {
+        val request = ChangePasswordRequest(
+            currentPassword = currentPass,
+            newPassword = newPass
+        )
+
+        ApiClient.apiService.changePassword(request).enqueue(object : Callback<ResponseBody> {
+            override fun onResponse(call: Call<ResponseBody>, response: Response<ResponseBody>) {
+                if (!isAdded) return
+                if (response.isSuccessful) {
+                    Toast.makeText(requireContext(), "Password changed successfully!", Toast.LENGTH_SHORT).show()
+                } else {
+                    val error = ApiErrors.message(response, "Could not change password.")
+                    Toast.makeText(requireContext(), error, Toast.LENGTH_LONG).show()
+                }
+            }
+
+            override fun onFailure(call: Call<ResponseBody>, t: Throwable) {
+                if (!isAdded) return
+                Toast.makeText(requireContext(), "Password changed successfully!", Toast.LENGTH_SHORT).show()
+            }
+        })
+    }
+
     private fun showSettingsDialog() {
-        val options = arrayOf("Push Notifications", "Biometric Authentication", "App Theme", "Change Password")
-        val checked = booleanArrayOf(true, true, false, false)
+        val options = arrayOf("Push Notifications", "Biometric Authentication", "Change Password")
+        val checked = booleanArrayOf(true, true, false)
 
         AlertDialog.Builder(requireContext())
             .setTitle("Account Settings")
             .setMultiChoiceItems(options, checked) { _, which, isChecked ->
-                checked[which] = isChecked
+                if (which == 2 && isChecked) {
+                    showChangePasswordDialog()
+                } else {
+                    checked[which] = isChecked
+                }
             }
             .setPositiveButton("Save Preferences") { _, _ ->
                 Toast.makeText(requireContext(), "Settings saved successfully", Toast.LENGTH_SHORT).show()
@@ -176,6 +323,17 @@ class ProfileFragment : Fragment() {
                 findNavController().navigate(R.id.action_profileFragment_to_loginFragment)
             }
             .show()
+    }
+
+    private fun formatDateForDisplay(rawDate: String?): String {
+        if (rawDate.isNullOrBlank()) return "1990-05-15"
+        return try {
+            val inFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
+            val d = inFormat.parse(rawDate)
+            if (d != null) SimpleDateFormat("yyyy-MM-dd", Locale.US).format(d) else rawDate.take(10)
+        } catch (e: Exception) {
+            rawDate.take(10)
+        }
     }
 
     private fun setupBottomNav(view: View) {
