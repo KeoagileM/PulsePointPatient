@@ -397,7 +397,7 @@
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- 3. Action Grid (4 Icons Row) -->
+                <!-- 3. Quick Action Grid (4 Icons Row) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -542,7 +542,7 @@
 
                 </LinearLayout>
 
-                <!-- 4. Health Snapshot Header -->
+                <!-- 4. Clinical Vitals & Metrics Header -->
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -552,33 +552,34 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
-                        android:text="Health snapshot"
+                        android:text="Clinical Vitals"
                         android:textColor="@color/pulse_navy"
                         android:textSize="17sp"
                         android:textStyle="bold" />
 
                     <TextView
-                        android:id="@+id/tvSeeAllHealth"
+                        android:id="@+id/tvSeeAllVitals"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
-                        android:text="See all"
+                        android:text="View Records →"
                         android:textColor="@color/pulse_teal"
                         android:textSize="13sp"
                         android:textStyle="bold" />
                 </RelativeLayout>
 
-                <!-- Health Snapshot Cards: Steps & Heart Rate -->
+                <!-- Clinical Vitals Cards: Blood Pressure & Glucose -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:orientation="horizontal">
 
-                    <!-- Steps Card with ring indicator -->
+                    <!-- Blood Pressure Card -->
                     <androidx.cardview.widget.CardView
+                        android:id="@+id/cardBloodPressure"
                         android:layout_width="0dp"
-                        android:layout_height="90dp"
+                        android:layout_height="96dp"
                         android:layout_weight="1"
                         android:layout_marginEnd="6dp"
                         app:cardBackgroundColor="@color/white"
@@ -590,62 +591,76 @@
                             android:layout_height="match_parent"
                             android:padding="12dp">
 
-                            <!-- Ring progress placeholder -->
-                            <FrameLayout
-                                android:id="@+id/flRing"
-                                android:layout_width="44dp"
-                                android:layout_height="44dp"
-                                android:layout_centerVertical="true"
-                                android:background="@drawable/bg_step_active"
-                                android:backgroundTint="@color/pulse_light_teal"
-                                android:padding="4dp">
-
-                                <View
-                                    android:layout_width="32dp"
-                                    android:layout_height="32dp"
-                                    android:layout_gravity="center"
-                                    android:background="@drawable/bg_step_active"
-                                    android:backgroundTint="@color/white" />
-                            </FrameLayout>
-
                             <LinearLayout
-                                android:layout_width="wrap_content"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_toEndOf="@+id/flRing"
-                                android:layout_marginStart="10dp"
-                                android:layout_centerVertical="true"
                                 android:orientation="vertical">
 
-                                <TextView
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Blood Pressure"
+                                        android:textColor="@color/pulse_text_muted"
+                                        android:textSize="11sp" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_alignParentEnd="true"
+                                        android:background="@drawable/bg_pill_light_teal"
+                                        android:paddingHorizontal="6dp"
+                                        android:paddingVertical="2dp"
+                                        android:text="• Optimal"
+                                        android:textColor="@color/pulse_teal"
+                                        android:textSize="10sp"
+                                        android:textStyle="bold" />
+                                </RelativeLayout>
+
+                                <LinearLayout
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Steps"
-                                    android:textColor="@color/pulse_text_muted"
-                                    android:textSize="11sp" />
+                                    android:layout_marginTop="4dp"
+                                    android:gravity="bottom"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:id="@+id/tvBpValue"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="120/80"
+                                        android:textColor="@color/pulse_navy"
+                                        android:textSize="18sp"
+                                        android:textStyle="bold" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="4dp"
+                                        android:text="mmHg"
+                                        android:textColor="@color/pulse_text_muted"
+                                        android:textSize="11sp" />
+                                </LinearLayout>
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="2dp"
-                                    android:text="6,240"
-                                    android:textColor="@color/pulse_navy"
-                                    android:textSize="18sp"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="of 10,000"
+                                    android:text="Recorded last visit"
                                     android:textColor="@color/pulse_text_muted"
                                     android:textSize="10sp" />
                             </LinearLayout>
                         </RelativeLayout>
                     </androidx.cardview.widget.CardView>
 
-                    <!-- Heart Rate Card with line graph -->
+                    <!-- Blood Glucose Card -->
                     <androidx.cardview.widget.CardView
+                        android:id="@+id/cardBloodGlucose"
                         android:layout_width="0dp"
-                        android:layout_height="90dp"
+                        android:layout_height="96dp"
                         android:layout_weight="1"
                         android:layout_marginStart="6dp"
                         app:cardBackgroundColor="@color/white"
@@ -658,28 +673,46 @@
                             android:padding="12dp">
 
                             <LinearLayout
-                                android:layout_width="wrap_content"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:orientation="vertical">
 
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Heart rate"
-                                    android:textColor="@color/pulse_text_muted"
-                                    android:textSize="11sp" />
-
-                                <LinearLayout
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="2dp"
-                                    android:gravity="bottom"
-                                    android:orientation="horizontal">
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
 
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="72"
+                                        android:text="Blood Glucose"
+                                        android:textColor="@color/pulse_text_muted"
+                                        android:textSize="11sp" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_alignParentEnd="true"
+                                        android:background="@drawable/bg_pill_light_teal"
+                                        android:paddingHorizontal="6dp"
+                                        android:paddingVertical="2dp"
+                                        android:text="• Normal"
+                                        android:textColor="@color/pulse_teal"
+                                        android:textSize="10sp"
+                                        android:textStyle="bold" />
+                                </RelativeLayout>
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:gravity="bottom"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:id="@+id/tvGlucoseValue"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="5.6"
                                         android:textColor="@color/pulse_navy"
                                         android:textSize="18sp"
                                         android:textStyle="bold" />
@@ -688,31 +721,30 @@
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_marginStart="4dp"
-                                        android:text="bpm"
+                                        android:text="mmol/L"
                                         android:textColor="@color/pulse_text_muted"
                                         android:textSize="11sp" />
                                 </LinearLayout>
-                            </LinearLayout>
 
-                            <!-- Mini Line Chart graphic -->
-                            <ImageView
-                                android:layout_width="match_parent"
-                                android:layout_height="24dp"
-                                android:layout_alignParentBottom="true"
-                                android:src="@drawable/ic_pulse_logo"
-                                android:scaleType="fitXY"
-                                app:tint="@color/pulse_teal" />
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="Fasting level"
+                                    android:textColor="@color/pulse_text_muted"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
                         </RelativeLayout>
                     </androidx.cardview.widget.CardView>
 
                 </LinearLayout>
 
-                <!-- 5. Medication Dosage Card -->
+                <!-- 5. Active Prescription & Refill Tracker Card -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/cardMedication"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="16dp"
                     app:cardBackgroundColor="@color/white"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="2dp">
@@ -720,12 +752,12 @@
                     <RelativeLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:padding="14dp">
+                        android:padding="16dp">
 
                         <ImageView
                             android:id="@+id/ivMedsIcon"
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
                             android:layout_centerVertical="true"
                             android:background="@drawable/bg_icon_square"
                             android:padding="8dp"
@@ -733,11 +765,11 @@
                             app:tint="@color/pulse_teal" />
 
                         <LinearLayout
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_toEndOf="@+id/ivMedsIcon"
-                            android:layout_toStartOf="@+id/btnMarkTaken"
-                            android:layout_marginStart="12dp"
+                            android:layout_toStartOf="@+id/btnRequestRefill"
+                            android:layout_marginStart="14dp"
                             android:layout_centerVertical="true"
                             android:orientation="vertical">
 
@@ -747,7 +779,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="Metformin 500mg"
                                 android:textColor="@color/pulse_navy"
-                                android:textSize="14sp"
+                                android:textSize="15sp"
                                 android:textStyle="bold" />
 
                             <TextView
@@ -755,21 +787,34 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="1 tablet twice daily with meals"
+                                android:text="1 tablet twice daily · Dr. Sarah Jacobs"
                                 android:textColor="@color/pulse_text_muted"
                                 android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tvRefillStatus"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:background="@drawable/bg_pill_light_teal"
+                                android:paddingHorizontal="8dp"
+                                android:paddingVertical="2dp"
+                                android:text="• 24 Days Remaining"
+                                android:textColor="@color/pulse_teal"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
                         </LinearLayout>
 
                         <Button
-                            android:id="@+id/btnMarkTaken"
+                            android:id="@+id/btnRequestRefill"
                             android:layout_width="wrap_content"
-                            android:layout_height="36dp"
+                            android:layout_height="38dp"
                             android:layout_alignParentEnd="true"
                             android:layout_centerVertical="true"
                             android:backgroundTint="@color/pulse_navy"
                             android:paddingHorizontal="14dp"
                             android:paddingVertical="0dp"
-                            android:text="Mark taken"
+                            android:text="Request Refill"
                             android:textAllCaps="false"
                             android:textColor="@color/white"
                             android:textSize="12sp"

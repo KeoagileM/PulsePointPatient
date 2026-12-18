@@ -78,6 +78,17 @@ class DashboardFragment : Fragment() {
         view.findViewById<View>(R.id.cardHealthBanner)?.setOnClickListener {
             findNavController().navigate(R.id.action_dashboardFragment_to_bookAppointmentFragment)
         }
+
+        // Clinical Vitals Listeners
+        view.findViewById<View>(R.id.cardBloodPressure)?.setOnClickListener {
+            findNavController().navigate(R.id.action_dashboardFragment_to_recordsFragment)
+        }
+        view.findViewById<View>(R.id.cardBloodGlucose)?.setOnClickListener {
+            findNavController().navigate(R.id.action_dashboardFragment_to_recordsFragment)
+        }
+        view.findViewById<View>(R.id.tvSeeAllVitals)?.setOnClickListener {
+            findNavController().navigate(R.id.action_dashboardFragment_to_recordsFragment)
+        }
     }
 
     private fun loadDashboardData(view: View) {
@@ -167,7 +178,7 @@ class DashboardFragment : Fragment() {
             noApptLayout?.visibility = View.VISIBLE
         }
 
-        // Recent Medications Card
+        // Active Prescription & Refill Tracker Card
         val cardMedication = view.findViewById<View>(R.id.cardMedication)
         if (dash.recentMedications.isNotEmpty()) {
             cardMedication?.visibility = View.VISIBLE
@@ -175,13 +186,13 @@ class DashboardFragment : Fragment() {
             view.findViewById<TextView>(R.id.tvDashMedName)?.text = med.medicationName
 
             val dosageStr = med.dosageInstructions ?: "As directed"
-            view.findViewById<TextView>(R.id.tvDashMedDosage)?.text = "$dosageStr · Prescribed by ${med.doctorName}"
+            view.findViewById<TextView>(R.id.tvDashMedDosage)?.text = "$dosageStr · ${med.doctorName}"
 
-            val btnMarkTaken = view.findViewById<Button>(R.id.btnMarkTaken)
-            btnMarkTaken?.setOnClickListener {
-                Toast.makeText(requireContext(), "🎉 ${med.medicationName} logged as taken!", Toast.LENGTH_SHORT).show()
-                btnMarkTaken.text = "✓ Taken"
-                btnMarkTaken.isEnabled = false
+            val btnRequestRefill = view.findViewById<Button>(R.id.btnRequestRefill)
+            btnRequestRefill?.setOnClickListener {
+                Toast.makeText(requireContext(), "💊 Refill requested for ${med.medicationName}!", Toast.LENGTH_SHORT).show()
+                btnRequestRefill.text = "✓ Requested"
+                btnRequestRefill.isEnabled = false
             }
         } else {
             cardMedication?.visibility = View.GONE
